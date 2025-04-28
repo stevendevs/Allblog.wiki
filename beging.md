@@ -18,7 +18,8 @@ ssh-add ~/.ssh/id_ed25519
  ```
  git remote add origin git@github.com:stevendevs/hotwires.git
   git status
- git add . git commit -m "" 
+ git add -A 
+git commit -m "" 
 git branch -M main 
 git push -u origin main 
 ```

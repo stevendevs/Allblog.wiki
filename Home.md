@@ -194,7 +194,18 @@ All right.
 And normally what I would do is say t dot text and put in description over here as well.
 
 But I want to show you something with that later on.
+```
+class CreateArticles < ActiveRecord::Migration[8.0]
+  def change
+    create_table :articles do |t|
+t.string :title
+      t.timestamps
+    end
+  end
+end
 
+
+```
 So I'm going to leave this out for now.
 
 I'll save the file command s And now what I'm going to do is run this migration file.
@@ -209,6 +220,11 @@ So what I'll do here to run the migration file in order to create the table, I'l
 
 DB colon migrate and then hit enter or return.
 
+```
+rails db:migrate
+```
+
+
 And you can see that it created the articles table right there.
 
 Okay.
@@ -221,6 +237,15 @@ So I'm going to open this up and you see within it I have this articles table an
 
 title of type string.
 
+```
+  create_table "articles", force: :cascade do |t|
+    t.string "title"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+```
+
+
 Now this migration file has already been run by Rails.
 
 As soon as I said Rails DB Migrate.
@@ -231,9 +256,17 @@ since the last time I issued this command.
 
 So if at this time, if I run rails DB migrate again.
 
+
+```
+rails db:migrate
+```
+ 
+
 You see, nothing happens because there was nothing new or no new migration files to run.
 
 The one that exists has already been run.
+
+
 
 Okay, so at this point, even if I wanted to change something in this migration file, for example,
 
@@ -247,11 +280,29 @@ I can say t dot text and then say description.
 
 Over here.
 
+```
+class CreateArticles < ActiveRecord::Migration[8.0]
+  def change
+    create_table :articles do |t|
+t.string :title
+t.text :description 
+      t.timestamps
+    end
+  end
+end
+
+
+
 If I save it, I could be tempted to think that if I ran Rails DB migrate again, that that change would
 
 have been affected.
 
 So if I do that.
+
+```
+rails db:migrate
+```
+ 
 
 You see, nothing happened.
 
@@ -279,6 +330,14 @@ last migration that ran.
 
 So let's run it.
 
+
+
+```
+rails db:rollback 
+
+```
+ 
+
 Check it out.
 
 It has reverted the creation of the articles table.
@@ -291,6 +350,19 @@ So since we have rolled back the last migration, while we can do is rerun this m
 
 is now in a not run state, and then this change that we had made would be impacted.
 
+
+```
+class CreateArticles < ActiveRecord::Migration[8.0]
+  def change
+    create_table :articles do |t|
+t.string :title
+t.text :description 
+      t.timestamps
+    end
+  end
+end
+```
+
 So let's try it over here.
 
 We're now going to say Rails, DB, Colon Migrate, and what this will do is run this migration file
@@ -300,6 +372,11 @@ all over again.
 So hit, enter or return.
 
 And there you go.
+
+```
+rails db:migrate
+
+```
 
 It created the articles table.
 
@@ -349,100 +426,3 @@ And what we're going to do is we want to add timestamps fields to this articles 
 
 You see, right now we only have title description.
 
-We want the Createdat and Updatedat fields to be added to this table.
-
-And remember from the Test app, these are magic fields that Rails tracks.
-
-So first we're going to need to create a new migration file.
-
-So I'll go back to my terminal and say Rails, generate migration and give it a name that would be relevant.
-
-I'm going to call it Add.
-
-Timestamps to articles.
-
-Hit, enter or return and you see a new migration file got created.
-
-And I'll pull it up.
-
-I'll close out of these.
-
-You see, there is the new migration file.
-
-I'm going to open it.
-
-And since this name was pretty generic, it didn't know what change I was looking to make.
-
-So I only have the change method.
-
-So I'm going to have to write in code over here.
-
-And what we want to do is we want to add column.
-
-So we'll say add column, which is the method to add columns to an existing table.
-
-And the first argument to provide will be the name of the table, and the name of the table will be
-
-articles.
-
-So I'll say colon articles, then a comma.
-
-And then the second argument is going to be the attribute name.
-
-So what we want to do is add the Createdat attribute so created underscore for at.
-
-And this needs to be called createdat.
-
-Otherwise it won't be the magic field that rails automatically tracks for us.
-
-And then I'll put a comma.
-
-And then the third argument is going to be the data type.
-
-And this column is data type date time.
-
-So colon date time, and we're going to do the same for Updatedat.
-
-So I'll say add column colon articles, colon updatedat, comma, and then colon date time.
-
-All right, now I'm going to save this file.
-
-Now we have this new migration file which hasn't been run before, so let's run rails.
-
-DB Migrate.
-
-So rails space, DB Colon migrate.
-
-And what this will do is just run the latest migration file, which hasn't been run before.
-
-There you go.
-
-You see?
-
-Add timestamps to articles migrating.
-
-Then it said Add column createdat and then add column updated add.
-
-Now if we check our schema file, you see we have two new attributes.
-
-They are type date time and they are created at and updated at.
-
-Perfect.
-
-All right, great.
-
-And we're going to leave it at that in this video.
-
-Now that we have the articles table, we will need a model or the article model to work with this table
-
-from our application.
-
-And we'll see how to do that in the next video.
-
-In the meantime, since we added these migrations, I'm going to leave it as a task for you to make
-
-a commit of your code and name it something appropriate.
-
-All right.
-
-Good luck and I'll see you in the next video.

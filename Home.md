@@ -497,15 +497,26 @@ So I'm going to pull up my terminal and I'm going to check that I'm in my Alpha 
 
 And then to start the console I'll type in Rails space console or Rails Space C for short.
 
+
+```
+rails c
+```
 Okay, now I'm in my rails console and the first thing I'm going to do is test the connection to the
 
 articles table by typing in the class name.
 
-And the class is article with a capital A so article and then put a dot in there and then all.
+And the class is `article with a capital A so article` and then put a dot in there and then all.
 
 And the idea here is that it grabs and displays all the articles from the articles table and you can
 
 see that this generated a SQL query.
+
+```
+Article.all
+
+```
+
+
 
 And the response I got was this empty collection or array like structure from the table, which means
 
@@ -519,6 +530,7 @@ And one way is to directly use the class.
 
 So I'll say article with a capital a dot create.
 
+
 So I'll use the create method and then within parentheses is I'll say Title Colon and I'll give it a
 
 title.
@@ -527,7 +539,17 @@ So I'll call it first article within quotes and then a comma, and then I'll give
 
 I'll say description, colon space, and then within quotes I'll say description of first article.
 
+
 Okay?
+
+
+
+
+```
+Article.create(title: "first artcle", description: "First description")
+
+```
+
 
 And make sure you close the parentheses.
 
@@ -543,7 +565,14 @@ timestamps for us.
 
 So the Createdat and Updatedat fields both got added.
 
-Now if I type in article, dot all article with a capital A for the class name and hit enter, you see
+Now if I type in article, dot all article with a capital A for the class name and hit enter
+
+
+```
+Article.all
+```
+
+ you see
 
 that in my articles table?
 
@@ -563,6 +592,10 @@ And the way to create a new instance or object of a class is by calling the clas
 
 Okay.
 
+```
+article = Article.new
+```
+
 And when I do that and hit enter or return, you see I have article id nil title nil description nil
 
 created at nil.
@@ -574,6 +607,9 @@ However, I do have an article object which is of the class article.
 All right.
 
 And I can access this by simply typing in article.
+```
+article
+```
 
 You see, I get the same object.
 
@@ -585,9 +621,17 @@ Let's say second article within quotes.
 
 Hit enter.
 
+```
+article.title = "second title"
+```
+
 Okay, now I can say article dot description equals I'll say description of second article.
 
 And what I'm doing is setting the title and description of this article object.
+
+```
+article.description = "second description"
+```
 
 All right.
 
@@ -611,11 +655,24 @@ And the way to do that, the way to hit the database is by using the save method.
 
 So article dot save.
 
+
+```
+article.save
+```
+
+
+
 And if I hit enter or return, check it out commit transaction, it creates the SQL query.
 
 And then I have this second article created.
 
 Now if I type in article classname dot all I hit enter.
+
+
+
+```
+Article.all
+```
 
 You see, I have a second article right here.
 
@@ -624,6 +681,11 @@ Article id of two title second article description of second article with the Cr
 fields filled in.
 
 Now if I look at my article object not the class hit enter.
+
+
+```
+article
+```
 
 You see, now my object since it has hit the database is actually giving me the ID and the timestamps
 
@@ -639,7 +701,15 @@ So I'll say Title Colon, I'll say third article and then description Colon space
 
 Description of third article.
 
+
 All right, make sure to close the parentheses and then I'll hit enter.
+```
+article = Articl.new(title: "article 3", descrption: "3 description")
+```
+
+
+
+
 
 And now see I have an article object with the title and description filled in from one line, but I
 
@@ -648,16 +718,29 @@ haven't saved this yet.
 That's why the article ID and the Createdat and Updatedat are still nil.
 
 I can do article dot save and now it has hit the database.
+```
+article.save
+```
+
 
 Now if I type in article at all, check it out.
 
 I have three articles in my articles table.
+```
+Article.all
+```
+
+
 
 Great.
 
 So now at any point if you want to exit the rails console, you can type in, exit and hit enter or
 
 return and you'll be out of the console and back to your terminal or command prompt.
+```
+exit
+```
+
 
 Perfect.
 
